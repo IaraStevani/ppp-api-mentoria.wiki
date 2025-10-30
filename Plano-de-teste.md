@@ -1,0 +1,48 @@
+Plano e Estratégia de Testes Adaptada - API Rest
+
+1. Épico e Estimativa Geral de Esforço em Testes
+Calcular o risco de um paciente desenvolver uma condição de saúde (ex: diabetes, risco cardiovascular), com base em dados de entrada (idade, IMC, pressão) - Estimativa difícil
+
+2. User Stories e Estimativa de Esforço em Testes
+* US01 - POST /registrar - 6 horas
+* US02 - POST /login - 6 horas
+* US03 - POST /pacientes - 4 horas
+* US04 - GET /pacientes,3 horas
+* US05 - GET /pacientes/{id} - 2 horas
+* US06 - PUT /pacientes/{id} - 3 horas
+* US07 - POST /pacientes/{id} - 18 horas
+* US08 - GET /historico - 6 horas
+
+3 - Condições de Testes - (Heurística VADER - Escrita em 2016 por Stuart Ashman)
+US01 - POST /registrar
+* CT1 - Verbs: O verbo POST deve permitir registrar usuário médico ou paciente
+* CT2 - DATA : Mandar string em campo INT e vice-versa. Verificar se não tem dado a mais ou faltando do que consta na especificação da API (swagger)
+* CT3 - Erros: Verificar retorno status code 200 (sucesso) / 400 (dados inválidos)
+* CT4 - VADER: Verificar tempo de resposta ao registrar usuário
+
+US02 - POST /login
+* CT1 - Verbs: O verbo POST deve permitir realizar login
+* CT2 - DATA : Mandar string em campo INT e vice-versa. Verificar se não tem dado a mais ou faltando do que consta na especificação da API (swagger)
+* CT3 - Erros: Verificar retorno status code 200 (sucesso) / 400 (dados inválidos)
+* CT4 - VADER: Verificar tempo de resposta ao realizar login
+
+
+US03 - POST /pacientes
+* CT1 - Verbs: O verbo POST deve permitir realizar login
+* CT2 - Authentication testar sem enviar o token, invalido ou expirado. Authorization verificar registrar paciente permitido apenas por médico
+* CT3 - DATA : Mandar string em campo INT e vice-versa. Verificar se não tem dado a mais ou faltando do que consta na especificação da API (swagger)
+* CT4 - Erros: Verificar retorno status code 201 (sucesso) / 400 (dados inválidos) / 401 (Token não fornecido ou inválido (Acesso restrito a médicos)
+* CT4 - VADER: Verificar tempo de resposta ao realizar login
+
+4. Missões de Testes Exploratórios
+* Missão 1: Tentar cadastrar um paciente com dados incompletos (ex: sem idade).
+* Missão 2: Tentar logar com senha errada. Tentar logar com usuário inexistente.
+
+5. Testes não - funcionais
+* Testes de performance: Medir o tempo de resposta das páginas principais (login, cadastro de paciente, consulta de histórico).
+
+
+
+
+
+
