@@ -72,8 +72,7 @@ US08 - GET /historico
 
 
 ### 4. Missões de Testes Exploratórios
-* Missão 1: Tentar cadastrar um paciente com dados incompletos (ex: sem idade).
-* Missão 2: Tentar logar com senha errada. Tentar logar com usuário inexistente.
+* Missão 1: Fazer uso da Heurística VADER, Escrita em 2016 por Stuart Ashman, para testar Verbs, Authentication/Authorization, DATA , Erros  e Responsiveness na API Rest.
 
 ### 5. Testes não - funcionais
 * Testes de performance: Medir o tempo de resposta das páginas principais (login, cadastro de paciente, consulta de histórico).
