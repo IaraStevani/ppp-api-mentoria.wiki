@@ -4,7 +4,7 @@
 US01 - POST /registrar (Registrar usuário: médico ou paciente)
 ✅ Deve validar campos obrigatórios do corpo da requisição (nome, senha, tipo).
 ✅ Deve registrar um novo usuário (médico ou paciente) ao informar dados corretos e retornar 201 (Usuário criado).
-✅ Deve validar ao informar dados incorretos, ou o campo tipo for diferente de "medico" ou "paciente" e retornar 400 (Dados inválidos).
+✅ Deve validar dados incorretos ou o campo tipo for diferente de "medico" ou "paciente" e retornar 400 (Dados inválidos).
 
 US02 - POST /login (Login de usuário)
 ✅ Deve autenticar um usuário válido e retornar 200 (Login bem-sucedido) com o Token e o tipo de usuário.
@@ -14,7 +14,7 @@ US02 - POST /login (Login de usuário)
 US03 - POST /pacientes (Registrar paciente)
 ✅ Deve ser restrito a médicos, para usuário diferente de médico deve retornar 403 (Acesso restrito a médicos).
 ✅ Deve registrar um novo Paciente com sucesso e retornar 201 (Paciente criado).
-✅ Deve validar os campos obrigatórios do paciente, caso não preenchido deve retornar 400 (Nome, idade, IMC e pressão são obrigatórios) .
+✅ Deve validar campos obrigatórios, caso não preenchido deve retornar 400 (Nome, idade, IMC e pressão são obrigatórios) .
 ✅ Deve retornar 401 (Token não fornecido ou inválido) se o token não for fornecido ou for inválido.
 
 US04 - GET /pacientes (Buscar lista de pacientes)
@@ -39,7 +39,7 @@ US06 - PUT /pacientes/{id} (Atualizar dados do paciente)
 
 US07 - POST /pacientes/{id}/risco (Calcular risco e registrar histórico)
 ✅ Deve ser restrito a médicos, para usuário diferente de médico deve retornar 403 (Acesso restrito a médicos).
-✅ Deve calcular o risco com base nos dados atuais do paciente e retornar 200 (Histórico de risco registrado) com o HistoricoRisco (ALTO/MODERADO/BAIXO).
+✅ Deve calcular o risco com base nos dados atuais do paciente e retornar 200 (Histórico de risco registrado).
 ✅ Deve registrar o resultado do cálculo no histórico do paciente.
 ✅ Deve validar o parâmetro de caminho id como um número inteiro.
 ✅ Deve retornar 404 (Paciente não encontrado) se o id do paciente não for encontrado.
