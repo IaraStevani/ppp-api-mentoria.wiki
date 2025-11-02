@@ -13,7 +13,49 @@ Calcular o risco de um paciente desenvolver uma condição de saúde (ex: diabet
 * US07 - POST /pacientes/{id}/risco - 18 horas
 * US08 - GET /historico - 6 horas
 
-### 3 - Condições de Testes - 
+### 3 - Condições de Testes e Camadas
+US01 - Registrar usuário
+* CT1 - Registrar usuário com dados válidos deve criar novo usuário com sucesso
+* CT2 - Registrar usuário com campos obrigatórios ausentes deve retornar erro de validação
+
+US02 - Login
+* CT1 - Login com credenciais corretas deve permitir o acesso
+* CT2 - Login com senha incorreta deve negar acesso e retornar mensagem de erro
+* CT3 - Login com usuário inexistente deve retornar erro de usuário não encontrado
+
+US03 - Registrar paciente (apenas médico)
+* CT1 - Registrar paciente com dados válidos e token de médico deve criar paciente com sucesso
+* CT2 - Registrar paciente sem token deve retornar erro de autenticação
+* CT3 - Registrar paciente com token de paciente deve retornar erro de permissão
+* CT4 - Registrar paciente com dados inválidos deve retornar erro de validação
+
+US04 - Buscar pacientes (apenas médico)
+* CT1 - Buscar pacientes com token de médico deve retornar lista de pacientes
+* CT2 - Buscar pacientes sem token deve retornar erro de autenticação
+* CT3 - Buscar pacientes com token de paciente deve retornar erro de permissão
+
+US05 - Buscar paciente por ID (apenas médico)
+* CT1 - Buscar paciente existente com token de médico deve retornar dados do paciente
+* CT2 - Buscar paciente inexistente deve retornar erro de não encontrado
+* CT3 - Buscar paciente sem token deve retornar erro de autenticação
+* CT4 - Buscar paciente com token de paciente deve retornar erro de permissão
+
+US06 - Atualizar paciente (apenas médico)
+* CT1 - Atualizar paciente existente com dados válidos e token de médico deve atualizar com sucesso
+* CT2 - Atualizar paciente inexistente deve retornar erro de não encontrado
+* CT3 - Atualizar paciente sem token deve retornar erro de autenticação
+* CT4 - Atualizar paciente com token de paciente deve retornar erro de permissão
+
+US07 - Calcular risco e registrar histórico (apenas médico)
+* CT1 - Calcular risco de paciente existente com token de médico deve registrar histórico com sucesso
+* CT2 - Calcular risco de paciente inexistente deve retornar erro de não encontrado
+* CT3 - Calcular risco sem token deve retornar erro de autenticação
+* CT4 - Calcular risco com token de paciente deve retornar erro de permissão
+
+US08 - Buscar histórico do paciente (apenas paciente)
+* CT1 - Buscar histórico com token de paciente deve retornar histórico do paciente
+* CT2 - Buscar histórico sem token deve retornar erro de autenticação
+* CT3 - Buscar histórico com token de médico deve retornar erro de permissão 
 
 
 ### 4. Missões de Testes Exploratórios
