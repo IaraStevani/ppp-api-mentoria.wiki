@@ -1,4 +1,4 @@
-## Critérios de Aceite - API Rest
+## Critérios de Aceite para a API de Risco de Saúde
 
 ```
 US01 - POST /registrar (Registrar usuário: médico ou paciente)
