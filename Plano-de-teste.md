@@ -64,6 +64,16 @@ US08 - Buscar histórico do paciente (apenas paciente)
 ### 5. Testes não - funcionais
 * Testes de performance: Medir o tempo de resposta das páginas principais (login, cadastro de paciente, consulta de histórico).
 
+### 6. Automação de teste
+- Testes de API automatizados com mocha, chai e supertest
+- Testes de performance automatizados com k6
+
+### 7. Mapeamento dos dados de teste
+- Swagger: resources\swagger.json
+
+### 8. Defeitos conhecidos
+ID 1 - Relatório de Bug: Autenticação Incorreta Exigida nos Endpoints de Registro e Login (Swagger)
+
 
 
 
