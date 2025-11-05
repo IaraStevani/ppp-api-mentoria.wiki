@@ -13,7 +13,7 @@ Calcular o risco de um paciente desenvolver uma condição de saúde (ex: diabet
 * US07 - POST /pacientes/{id}/risco - 18 horas
 * US08 - GET /historico - 6 horas
 
-### 3 - Condições de Testes e Camadas
+### 3 - Condições de Testes e Camada (API)
 US01 - Registrar usuário
 * CT1 - Registrar usuário com dados válidos deve criar novo usuário com sucesso
 * CT2 - Registrar usuário com campos obrigatórios ausentes deve retornar erro de validação
